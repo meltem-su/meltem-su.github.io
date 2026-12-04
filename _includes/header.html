@@ -1,0 +1,35 @@
+
+<header class="site-header container">
+
+    <div class="header-inner">
+
+        <a class="site-name" href="{{ '/' | relative_url }}">
+            meltemsu.com
+        </a>
+
+        <nav class="navigation" aria-label="Main navigation">
+            <a href="{{ '/' | relative_url }}">home</a>
+            <a href="{{ '/work/' | relative_url }}">work</a>
+            <a href="{{ '/garden/' | relative_url }}">garden</a>
+            <a href="{{ '/beyond/' | relative_url }}">beyond</a>
+        </nav>
+
+        <div class="theme-controls">
+
+            <select id="season-select" aria-label="Choose season">
+                <option value="auto">Auto</option>
+                <option value="spring">Spring</option>
+                <option value="summer">Summer</option>
+                <option value="autumn">Autumn</option>
+                <option value="winter">Winter</option>
+            </select>
+
+            <button id="theme-toggle" type="button" aria-label="Switch day or night mode">
+                ☾
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
