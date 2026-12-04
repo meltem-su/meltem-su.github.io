@@ -1,4 +1,193 @@
 
+
+/* BASE WEBSITE STYLING */
+
+:root {
+    --background: #f2f1e6;
+    --text: #292f25;
+    --accent: #657653;
+    --muted: #737b66;
+    --border: #bcbfb0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 90%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+main {
+    flex: 1;
+    padding: 45px 0;
+}
+
+h1 {
+    font-size: 38px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+h2, h3 {
+    font-weight: 500;
+}
+
+a {
+    color: inherit;
+    text-underline-offset: 4px;
+}
+
+a:hover {
+    color: var(--accent);
+}
+
+/* HEADER AND NAVIGATION */
+
+.site-header {
+    border-bottom: 1px solid var(--border);
+    padding: 24px 0;
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.site-name {
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.navigation {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    text-decoration: none;
+}
+
+.theme-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-controls select,
+.theme-controls button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 14px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+/* HOMEPAGE AND SECTIONS */
+
+.hero {
+    padding: 55px 0;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.section {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    margin-top: 20px;
+}
+
+/* FOOTER */
+
+.site-footer {
+    border-top: 1px solid var(--border);
+    padding: 25px 0;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.footer-links a {
+    text-decoration: none;
+}
+
+.footer-note {
+    color: var(--muted);
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .navigation {
+        gap: 16px;
+    }
+
+    .navigation a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    body {
+        font-size: 16px;
+    }
+
+    .hero {
+        padding: 25px 0;
+    }
+
+    main {
+        padding-top: 25px;
+    }
+}
+
+
 /* =================================
    SEASONAL DAY GARDEN
    ================================= */
