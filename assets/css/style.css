@@ -1,0 +1,115 @@
+
+/* =================================
+   SEASONAL DAY GARDEN
+   ================================= */
+
+/* Spring */
+:root[data-season="spring"] {
+    --background: #f2f1e6;
+    --text: #292f25;
+    --accent: #657653;
+    --muted: #657653;
+    --border: #c5ccba;
+}
+
+/* Summer */
+:root[data-season="summer"] {
+    --background: #faf4e3;
+    --text: #343a27;
+    --accent: #82753b;
+    --muted: #756932;
+    --border: #d6c99e;
+}
+
+/* Autumn */
+:root[data-season="autumn"] {
+    --background: #f5ecdf;
+    --text: #49362b;
+    --accent: #986447;
+    --muted: #85563f;
+    --border: #d7bba5;
+}
+
+/* Winter */
+:root[data-season="winter"] {
+    --background: #eef0ef;
+    --text: #273844;
+    --accent: #516878;
+    --muted: #516878;
+    --border: #bdcbd0;
+}
+
+/* =================================
+   SEASONAL NIGHT GARDEN
+   ================================= */
+
+/* Spring night */
+:root[data-season="spring"][data-theme="night"] {
+    --background: #202923;
+    --text: #e2e9d8;
+    --accent: #a9bf91;
+    --muted: #a9bf91;
+    --border: #465548;
+}
+
+/* Summer night */
+:root[data-season="summer"][data-theme="night"] {
+    --background: #26291e;
+    --text: #f0e7c9;
+    --accent: #d2c17d;
+    --muted: #c7ba85;
+    --border: #54583c;
+}
+
+/* Autumn night */
+:root[data-season="autumn"][data-theme="night"] {
+    --background: #30241f;
+    --text: #f0ddca;
+    --accent: #d19a75;
+    --muted: #d19a75;
+    --border: #60473a;
+}
+
+/* Winter night */
+:root[data-season="winter"][data-theme="night"] {
+    --background: #1c2632;
+    --text: #dce5ed;
+    --accent: #9cb5c8;
+    --muted: #9cb5c8;
+    --border: #3e5060;
+}
+
+/* Theme transitions */
+
+body {
+    transition: background-color 0.4s ease,
+                color 0.4s ease;
+}
+
+:root[data-theme="night"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="day"] {
+    color-scheme: light;
+}
+
+.theme-controls select {
+    background-color: var(--background);
+}
+
+.theme-controls button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+}
