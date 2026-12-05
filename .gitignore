@@ -1,0 +1,19 @@
+# Generated Jekyll website
+_site/
+
+# Jekyll cache
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+
+# Local dependencies
+.bundle/
+vendor/bundle/
+
+# macOS files
+.DS_Store
+
+# Temporary test articles
+_garden/test-paper.md
+_garden/test-project.md
+_garden/test-learning.md

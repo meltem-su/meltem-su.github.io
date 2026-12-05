@@ -4,46 +4,83 @@ title: garden
 permalink: /garden/
 ---
 
-# the garden.
+<h1>the garden.</h1>
 
-[Introduction to my digital garden]
+<p class="garden-introduction">
+    [Garden introduction]
+</p>
 
-🌱 seedling &nbsp; 🌿 budding &nbsp; 🌳 evergreen
+<div class="growth-legend">
 
-<section class="section" markdown="1">
+    <div class="legend-item">
+        {% include growth-icon.html stage="seedling" %}
+        <span>seedling</span>
+    </div>
 
-<p class="eyebrow">01 / GROWING IDEAS</p>
+    <div class="legend-item">
+        {% include growth-icon.html stage="budding" %}
+        <span>budding</span>
+    </div>
 
-[Garden entries]
+    <div class="legend-item">
+        {% include growth-icon.html stage="tree" %}
+        <span>tree</span>
+    </div>
+
+</div>
+
+<section class="section" id="entries">
+
+    <p class="eyebrow">GARDEN ENTRIES</p>
+
+    <div class="garden-filters"
+         role="group"
+         aria-label="Filter garden entries">
+
+        <button class="garden-filter active"
+                data-filter="all"
+                aria-pressed="true">
+            all
+        </button>
+
+        <button class="garden-filter"
+                data-filter="papers"
+                aria-pressed="false">
+            papers
+        </button>
+
+        <button class="garden-filter"
+                data-filter="projects"
+                aria-pressed="false">
+            projects
+        </button>
+
+        <button class="garden-filter"
+                data-filter="learning"
+                aria-pressed="false">
+            learning
+        </button>
+
+    </div>
+
+    <div id="garden-entries">
+
+        {% assign entries = site.garden | sort: "last_tended" | reverse %}
+
+        {% for entry in entries %}
+            {% include garden-entry-row.html entry=entry %}
+        {% endfor %}
+
+    </div>
+
+    <p id="garden-empty"
+       class="empty-state"
+       {% if entries.size > 0 %}hidden{% endif %}>
+
+        No entries here yet.
+
+    </p>
 
 </section>
 
-<section class="section" markdown="1">
-
-<p class="eyebrow">02 / CONNECTED ROOTS</p>
-
-[Knowledge network]
-
-</section>
-
-<section class="section" markdown="1">
-
-<p class="eyebrow">03 / THE HERBARIUM</p>
-
-[Papers]
-
-[Books]
-
-[Tools]
-
-[Concepts]
-
-</section>
-
-<section class="section" markdown="1">
-
-<p class="eyebrow">04 / THE SEED BANK</p>
-
-[Future ideas and projects]
-
-</section>
+<script src="{{ '/assets/js/garden.js' | relative_url }}" defer></script>

@@ -4,58 +4,87 @@ title: home
 permalink: /
 ---
 
-<section class="hero" markdown="1">
+<section class="hero">
 
-<p class="eyebrow">[LOCATION]</p>
+    <div class="hero-text">
 
-# meltem su.
+        <p class="eyebrow">[LOCATION]</p>
 
-[Personal tagline]
+        <h1>meltem su.</h1>
 
-[Short personal introduction]
+        <p class="hero-tagline">[Personal tagline]</p>
 
-[Scientific illustration or portrait]
+        <p>[Short personal introduction]</p>
 
-</section>
+    </div>
 
-<section class="section" markdown="1">
-
-<p class="eyebrow">01 / CURRENTLY EXPLORING</p>
-
-↳ [Interest 1]
-
-↳ [Interest 2]
-
-↳ [Interest 3]
+    <div class="hero-art">
+        <div class="illustration-placeholder">
+            [Scientific illustration or portrait]
+        </div>
+    </div>
 
 </section>
 
-<section class="section" markdown="1">
+<section class="section">
 
-<p class="eyebrow">02 / RECENTLY WATERED</p>
+    <p class="eyebrow">01 / CURRENTLY EXPLORING</p>
 
-[Recently updated garden entries]
+    <div class="exploring-list">
+        <p>↳ [Interest 1]</p>
+        <p>↳ [Interest 2]</p>
+        <p>↳ [Interest 3]</p>
+    </div>
 
-</section>
 
-<section class="section" markdown="1">
+<section class="section">
 
-<p class="eyebrow">03 / LITTLE COLLECTIONS</p>
+    <p class="eyebrow">02 / RECENTLY WATERED</p>
 
-[Herbarium]
+    {% assign recent_entries = site.garden
+        | sort: "last_tended"
+        | reverse %}
 
-[Seed bank]
+    {% for entry in recent_entries limit:3 %}
 
-[Pressed moments]
+        <div class="entry-row">
 
-[Growth rings]
+            <div class="entry-info">
 
-</section>
+                {% include growth-icon.html stage=entry.growth %}
 
-<section class="section" markdown="1">
+                <div>
 
-<p class="eyebrow">04 / A LITTLE SERENDIPITY</p>
+                    <a class="recent-entry-title"
+                       href="{{ entry.url | relative_url }}">
+                        {{ entry.title | escape }}
+                    </a>
 
-[Random discovery feature]
+                    <span class="growth-label">
+                        {{ entry.growth }} · {{ entry.category }}
+                    </span>
+
+                </div>
+
+            </div>
+
+            <time class="entry-date">
+                {{ entry.last_tended | date: "%b %d, %Y" }}
+            </time>
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-state">
+            No garden entries yet.
+        </p>
+
+    {% endfor %}
+
+    <a class="section-link"
+       href="{{ '/garden/' | relative_url }}">
+        explore the garden ↗
+    </a>
 
 </section>

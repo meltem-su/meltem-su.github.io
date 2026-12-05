@@ -1,29 +1,106 @@
+/* ==========================================
+   01. SEASONAL COLOR PALETTES
+   ========================================== */
 
-
-/* BASE WEBSITE STYLING */
-
-:root {
+:root,
+:root[data-season="spring"] {
     --background: #f2f1e6;
     --text: #292f25;
     --accent: #657653;
-    --muted: #737b66;
-    --border: #bcbfb0;
+    --muted: #657653;
+    --border: #c5ccba;
 }
+
+:root[data-season="summer"] {
+    --background: #faf4e3;
+    --text: #343a27;
+    --accent: #82753b;
+    --muted: #756932;
+    --border: #d6c99e;
+}
+
+:root[data-season="autumn"] {
+    --background: #f5ecdf;
+    --text: #49362b;
+    --accent: #986447;
+    --muted: #85563f;
+    --border: #d7bba5;
+}
+
+:root[data-season="winter"] {
+    --background: #eef0ef;
+    --text: #273844;
+    --accent: #516878;
+    --muted: #516878;
+    --border: #bdcbd0;
+}
+
+/* Night palettes */
+
+:root[data-season="spring"][data-theme="night"] {
+    --background: #202923;
+    --text: #e2e9d8;
+    --accent: #a9bf91;
+    --muted: #a9bf91;
+    --border: #465548;
+}
+
+:root[data-season="summer"][data-theme="night"] {
+    --background: #26291e;
+    --text: #f0e7c9;
+    --accent: #d2c17d;
+    --muted: #c7ba85;
+    --border: #54583c;
+}
+
+:root[data-season="autumn"][data-theme="night"] {
+    --background: #30241f;
+    --text: #f0ddca;
+    --accent: #d19a75;
+    --muted: #d19a75;
+    --border: #60473a;
+}
+
+:root[data-season="winter"][data-theme="night"] {
+    --background: #1c2632;
+    --text: #dce5ed;
+    --accent: #9cb5c8;
+    --muted: #9cb5c8;
+    --border: #3e5060;
+}
+
+:root[data-theme="night"] {
+    color-scheme: dark;
+}
+
+:root[data-theme="day"] {
+    color-scheme: light;
+}
+
+
+/* ==========================================
+   02. BASE WEBSITE STYLING
+   ========================================== */
 
 * {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
     background: var(--background);
     color: var(--text);
     font-family: Arial, Helvetica, sans-serif;
     font-size: 17px;
     line-height: 1.7;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
+    transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 .container {
@@ -43,7 +120,8 @@ h1 {
     line-height: 1.2;
 }
 
-h2, h3 {
+h2,
+h3 {
     font-weight: 500;
 }
 
@@ -56,7 +134,24 @@ a:hover {
     color: var(--accent);
 }
 
-/* HEADER AND NAVIGATION */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* ==========================================
+   03. HEADER AND NAVIGATION
+   ========================================== */
 
 .site-header {
     border-bottom: 1px solid var(--border);
@@ -78,13 +173,15 @@ a:hover {
 
 .navigation {
     display: flex;
-    gap: 18px;
     flex-wrap: wrap;
+    gap: 18px;
 }
 
 .navigation a {
     text-decoration: none;
 }
+
+/* Theme controls */
 
 .theme-controls {
     display: flex;
@@ -99,17 +196,39 @@ a:hover {
     border: 1px solid var(--border);
     border-radius: 4px;
     padding: 6px 10px;
+    min-height: 44px;
     font: inherit;
     font-size: 14px;
-    min-height: 44px;
     cursor: pointer;
 }
 
-/* HOMEPAGE AND SECTIONS */
-
-.hero {
-    padding: 55px 0;
+.theme-controls button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
 }
+
+/* Season dropdown */
+
+.theme-controls select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: var(--background);
+    padding: 8px 36px 8px 12px;
+    min-width: 110px;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--text) 50%),
+        linear-gradient(135deg, var(--text) 50%, transparent 50%);
+    background-position:
+        calc(100% - 17px) 50%,
+        calc(100% - 12px) 50%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+}
+
+
+/* ==========================================
+   04. SHARED PAGE ELEMENTS
+   ========================================== */
 
 .eyebrow {
     color: var(--muted);
@@ -124,7 +243,583 @@ a:hover {
     margin-top: 20px;
 }
 
-/* FOOTER */
+.section-link {
+    display: inline-block;
+    margin-top: 16px;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.empty-state {
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+    padding: 12px 0;
+}
+
+.garden-introduction {
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+
+/* ==========================================
+   05. HOMEPAGE
+   ========================================== */
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 35px 0;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 5vw, 54px);
+    margin: 16px 0;
+    letter-spacing: -2px;
+}
+
+.hero-tagline {
+    font-size: 21px;
+}
+
+.hero-art {
+    width: 100%;
+}
+
+.illustration-placeholder {
+    aspect-ratio: 1 / 1;
+    border: 1px dashed var(--border);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Currently exploring */
+
+.exploring-section {
+    padding: 18px 0;
+}
+
+.exploring-list p {
+    margin: 5px 0;
+    line-height: 1.5;
+}
+
+/* Recently watered */
+
+.entry-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 0;
+}
+
+.entry-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.entry-info > div {
+    min-width: 0;
+}
+
+.entry-date {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.recent-entry-title {
+    text-decoration: none;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.recent-entry-title:hover {
+    color: var(--accent);
+    text-decoration: underline;
+}
+
+.growth-label {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   06. BOTANICAL GROWTH ICONS
+   ========================================== */
+
+.growth-icon {
+    display: block;
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.growth-legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin: 20px 0;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.legend-item .growth-icon {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* ==========================================
+   07. GARDEN ARTICLE ARCHIVE
+   ========================================== */
+
+.garden-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 25px;
+}
+
+.garden-filter {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--muted);
+    padding: 6px 13px;
+    min-height: 36px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.garden-filter:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.garden-filter.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--background);
+}
+
+/* Article listing */
+
+.garden-entry-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+.garden-entry-row:last-child {
+    border-bottom: none;
+}
+
+#entries {
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.garden-entry-icon .growth-icon {
+    width: 26px;
+    height: 26px;
+}
+
+.garden-entry-info {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.garden-entry-title {
+    font-size: 18px;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.garden-entry-title:hover {
+    color: var(--accent);
+}
+
+.garden-entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.garden-entry-description {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+
+/* ==========================================
+   08. INDIVIDUAL GARDEN ARTICLES
+   ========================================== */
+
+.garden-article {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.article-header {
+    padding: 25px 0 30px;
+    border-bottom: 1px solid var(--border);
+}
+
+.article-header h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    line-height: 1.2;
+    margin: 15px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Growth stage and category */
+
+.article-growth {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--accent);
+    font-size: 13px;
+}
+
+.article-growth .growth-icon {
+    width: 20px;
+    height: 20px;
+}
+
+/* Article description and dates */
+
+.article-description {
+    font-size: 18px;
+    color: var(--muted);
+    font-style: italic;
+    margin: 20px 0;
+}
+
+.article-metadata {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* Topic tags */
+
+.article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.article-tag {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    padding: 3px 9px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Main writing area */
+
+.article-content {
+    display: flow-root;
+    font-size: 17px;
+    line-height: 1.85;
+    padding: 25px 0 40px;
+    overflow-wrap: anywhere;
+}
+
+.article-content p {
+    margin: 0 0 20px;
+}
+
+.article-content h2 {
+    font-size: 25px;
+    font-weight: 600;
+    margin: 36px 0 14px;
+}
+
+.article-content h3 {
+    font-size: 20px;
+    margin: 28px 0 12px;
+}
+
+.article-content blockquote {
+    border-left: 2px solid var(--accent);
+    padding-left: 18px;
+    margin: 25px 0;
+    color: var(--muted);
+}
+
+.article-footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+}
+
+
+/* ==========================================
+   09. SCIENTIFIC WRITING ELEMENTS
+   ========================================== */
+
+/* Images and figures */
+
+.article-content img {
+    display: block;
+    margin: 25px auto;
+}
+
+.article-content figure {
+    margin: 30px 0;
+}
+
+.article-content figcaption {
+    font-size: 13px;
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Tables */
+
+.article-content table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 25px 0;
+    font-size: 14px;
+}
+
+.article-content th,
+.article-content td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+}
+
+.article-content th {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Code blocks and inline code */
+
+.article-content code {
+    font-size: 0.9em;
+}
+
+.article-content pre {
+    background: color-mix(in srgb, var(--accent) 7%, var(--background));
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-x: auto;
+    overflow-wrap: normal;
+}
+
+.article-content pre code {
+    font-family: Menlo, Monaco, monospace;
+    font-size: inherit;
+}
+
+.article-content :not(pre) > code {
+    background: color-mix(in srgb, var(--accent) 10%, var(--background));
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Mathematical equations */
+
+.article-content mjx-container[display="true"] {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 10px 0;
+}
+
+
+/* ==========================================
+   10. OPTIONAL MARGINALIA
+   ========================================== */
+
+.marginalia {
+    float: right;
+    width: 35%;
+    margin: 4px 0 20px 28px;
+    padding: 4px 0 4px 16px;
+    border-left: 1px solid var(--accent);
+    color: var(--muted);
+}
+
+.marginalia-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.marginalia-content {
+    font-size: 13px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.article-content .marginalia-content p {
+    margin: 0;
+}
+
+
+/* ==========================================
+   11. BEYOND — LITTLE COLLECTIONS
+   ========================================== */
+
+.collections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+    max-width: 560px;
+    margin: 24px auto 0;
+}
+
+.collection {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.collection-icon {
+    display: block;
+    width: 64px;
+    height: 58px;
+    margin: 0 auto 12px;
+    color: var(--accent);
+    transition: transform 0.25s ease;
+}
+
+.collection h3 {
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    margin: 0 0 4px;
+    text-align: center;
+}
+
+.collection-subtitle {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 13px;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.collection-description {
+    width: 100%;
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    margin: 0;
+}
+
+.collection:hover .collection-icon {
+    transform: translateY(-4px);
+}
+
+.collection:hover h3 {
+    color: var(--accent);
+}
+
+/* Interactive collection tabs */
+
+.collection-tab {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 0 0 16px;
+    font: inherit;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.collection-tab.active {
+    border-bottom-color: var(--accent);
+}
+
+.collection-panel h2 {
+    font-size: 28px;
+}
+
+.collection-panel h3 {
+    margin-top: 30px;
+}
+
+
+/* ==========================================
+   12. WORK PAGE
+   ========================================== */
+
+/* Major section dividers */
+
+.work-page .section {
+    border-top-color: var(--text);
+}
+
+/* Internal dividers shared with garden articles */
+
+.work-page hr,
+.article-content hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 35px 0;
+}
+
+
+/* ==========================================
+   13. FOOTER
+   ========================================== */
 
 .site-footer {
     border-top: 1px solid var(--border);
@@ -146,12 +841,134 @@ a:hover {
     color: var(--muted);
 }
 
-/* MOBILE RESPONSIVENESS */
+
+/* ==========================================
+   14. MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 700px) {
+
+    /* Homepage */
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 20px 0;
+    }
+
+    .hero-art {
+        max-width: 350px;
+        margin: 0 auto;
+    }
+
+    .hero-tagline {
+        font-size: 18px;
+    }
+
+    .entry-row {
+        flex-wrap: wrap;
+    }
+
+    /* Garden archive */
+
+    .growth-legend {
+        gap: 12px;
+    }
+
+    .garden-filter {
+        min-height: 44px;
+    }
+
+    .garden-entry-row {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .garden-entry-title {
+        font-size: 16px;
+    }
+
+    .garden-entry-description {
+        font-size: 13px;
+    }
+
+    .garden-entry-row .entry-date {
+        width: 100%;
+        padding-left: 36px;
+    }
+
+    /* Individual articles */
+
+    .article-header {
+        padding: 15px 0 25px;
+    }
+
+    .article-header h1 {
+        font-size: 30px;
+    }
+
+    .article-description {
+        font-size: 16px;
+    }
+
+    .article-content {
+        font-size: 16px;
+        line-height: 1.75;
+    }
+
+    .article-content h2 {
+        font-size: 22px;
+    }
+
+    .article-metadata {
+        gap: 6px 14px;
+    }
+
+    /* Marginalia */
+
+    .marginalia {
+        float: none;
+        width: auto;
+        margin: 24px 0;
+    }
+
+    /* Little collections */
+
+    .collections-grid {
+        gap: 20px;
+    }
+
+    .collection-icon {
+        width: 55px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+
+    .collection h3 {
+        font-size: 16px;
+    }
+
+    .collection-subtitle {
+        font-size: 12px;
+    }
+
+    .collection-description {
+        font-size: 13px;
+    }
+}
 
 @media (max-width: 600px) {
 
-    .container {
-        width: 90%;
+    body {
+        font-size: 16px;
+    }
+
+    main {
+        padding-top: 25px;
+    }
+
+    h1 {
+        font-size: 32px;
     }
 
     .header-inner {
@@ -169,136 +986,25 @@ a:hover {
         align-items: center;
         min-height: 44px;
     }
-
-    h1 {
-        font-size: 32px;
-    }
-
-    body {
-        font-size: 16px;
-    }
-
-    .hero {
-        padding: 25px 0;
-    }
-
-    main {
-        padding-top: 25px;
-    }
 }
 
 
-/* =================================
-   SEASONAL DAY GARDEN
-   ================================= */
-
-/* Spring */
-:root[data-season="spring"] {
-    --background: #f2f1e6;
-    --text: #292f25;
-    --accent: #657653;
-    --muted: #657653;
-    --border: #c5ccba;
-}
-
-/* Summer */
-:root[data-season="summer"] {
-    --background: #faf4e3;
-    --text: #343a27;
-    --accent: #82753b;
-    --muted: #756932;
-    --border: #d6c99e;
-}
-
-/* Autumn */
-:root[data-season="autumn"] {
-    --background: #f5ecdf;
-    --text: #49362b;
-    --accent: #986447;
-    --muted: #85563f;
-    --border: #d7bba5;
-}
-
-/* Winter */
-:root[data-season="winter"] {
-    --background: #eef0ef;
-    --text: #273844;
-    --accent: #516878;
-    --muted: #516878;
-    --border: #bdcbd0;
-}
-
-/* =================================
-   SEASONAL NIGHT GARDEN
-   ================================= */
-
-/* Spring night */
-:root[data-season="spring"][data-theme="night"] {
-    --background: #202923;
-    --text: #e2e9d8;
-    --accent: #a9bf91;
-    --muted: #a9bf91;
-    --border: #465548;
-}
-
-/* Summer night */
-:root[data-season="summer"][data-theme="night"] {
-    --background: #26291e;
-    --text: #f0e7c9;
-    --accent: #d2c17d;
-    --muted: #c7ba85;
-    --border: #54583c;
-}
-
-/* Autumn night */
-:root[data-season="autumn"][data-theme="night"] {
-    --background: #30241f;
-    --text: #f0ddca;
-    --accent: #d19a75;
-    --muted: #d19a75;
-    --border: #60473a;
-}
-
-/* Winter night */
-:root[data-season="winter"][data-theme="night"] {
-    --background: #1c2632;
-    --text: #dce5ed;
-    --accent: #9cb5c8;
-    --muted: #9cb5c8;
-    --border: #3e5060;
-}
-
-/* Theme transitions */
-
-body {
-    transition: background-color 0.4s ease,
-                color 0.4s ease;
-}
-
-:root[data-theme="night"] {
-    color-scheme: dark;
-}
-
-:root[data-theme="day"] {
-    color-scheme: light;
-}
-
-.theme-controls select {
-    background-color: var(--background);
-}
-
-.theme-controls button:hover {
-    color: var(--accent);
-    border-color: var(--accent);
-}
-
-:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-}
+/* ==========================================
+   15. ACCESSIBILITY
+   ========================================== */
 
 @media (prefers-reduced-motion: reduce) {
-    body {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    body,
+    .collection-icon {
         transition: none;
+    }
+
+    .collection:hover .collection-icon {
+        transform: none;
     }
 }

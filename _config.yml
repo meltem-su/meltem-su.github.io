@@ -1,6 +1,5 @@
-
 title: meltem su.
-description: A digital garden of scientific curiosity, computational exploration, and life beyond the laboratory.
+description: "Personal website — under construction."
 
 url: "https://meltem-su.github.io"
 baseurl: ""
@@ -18,3 +17,8 @@ defaults:
       path: ""
     values:
       layout: default
+
+collections:
+  garden:
+    output: true
+    permalink: /garden/:name/
