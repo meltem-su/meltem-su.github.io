@@ -7,7 +7,8 @@ permalink: /beyond/
 <h1>beyond.</h1>
 
 <p class="garden-introduction">
-    [Page introduction]
+    A little collection of resources that inspire me,
+    ideas I'm curious about, and defining moments.
 </p>
 
 <section class="section">
@@ -24,15 +25,15 @@ permalink: /beyond/
 
             {% include collection-icon.html type="herbarium" %}
 
-            <h3>herbarium</h3>
+            <span class="collection-title">herbarium</span>
 
-            <p class="collection-subtitle">
+            <span class="collection-subtitle">
                 Collected knowledge
-            </p>
+            </span>
 
-            <p class="collection-description">
+            <span class="collection-description">
                 Papers, books, tools, and ideas I keep returning to.
-            </p>
+            </span>
 
         </button>
 
@@ -44,15 +45,15 @@ permalink: /beyond/
 
             {% include collection-icon.html type="pressed-moments" %}
 
-            <h3>pressed moments</h3>
+            <span class="collection-title">pressed moments</span>
 
-            <p class="collection-subtitle">
+            <span class="collection-subtitle">
                 Things worth preserving
-            </p>
+            </span>
 
-            <p class="collection-description">
+            <span class="collection-description">
                 Small memories, images, and moments I want to keep.
-            </p>
+            </span>
 
         </button>
 
@@ -60,18 +61,14 @@ permalink: /beyond/
 
 </section>
 
-<section class="section collection-panel" id="herbarium">
-
 {% capture herbarium_content %}{% include collections/herbarium.md %}{% endcapture %}
-{{ herbarium_content | strip | markdownify }}
-
-</section>
-
-<section class="section collection-panel" id="pressed-moments" hidden>
+{% assign herbarium_content = herbarium_content | strip %}
 
 {% capture moments_content %}{% include collections/pressed-moments.md %}{% endcapture %}
-{{ moments_content | strip | markdownify }}
+{% assign moments_content = moments_content | strip %}
 
-</section>
+<div class="collection-panel" id="herbarium">{% if herbarium_content != "" %}{{ herbarium_content | markdownify }}{% endif %}</div>
+
+<div class="collection-panel" id="pressed-moments" hidden>{% if moments_content != "" %}{{ moments_content | markdownify }}{% endif %}</div>
 
 <script src="{{ '/assets/js/beyond.js' | relative_url }}" defer></script>

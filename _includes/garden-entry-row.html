@@ -2,7 +2,9 @@
          data-category="{{ include.entry.category | escape }}">
 
     <div class="garden-entry-icon">
+
         {% include growth-icon.html stage=include.entry.growth %}
+
     </div>
 
     <div class="garden-entry-info">
@@ -15,21 +17,30 @@
         <div class="garden-entry-meta">
 
             <span>{{ include.entry.growth }}</span>
+
             <span>·</span>
+
             <span>{{ include.entry.category }}</span>
-            <span>·</span>
 
-            {% assign words = include.entry.content | strip_html | number_of_words %}
-            {% assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 %}
+            {% unless include.entry.category == "projects" %}
 
-            <span>{{ minutes }} min read</span>
+                <span>·</span>
+
+                {% assign words = include.entry.content | strip_html | number_of_words %}
+                {% assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 %}
+
+                <span>{{ minutes }} min read</span>
+
+            {% endunless %}
 
         </div>
 
         {% if include.entry.description %}
+
             <p class="garden-entry-description">
                 {{ include.entry.description | escape }}
             </p>
+
         {% endif %}
 
     </div>

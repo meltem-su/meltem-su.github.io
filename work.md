@@ -6,77 +6,97 @@ permalink: /work/
 
 # work.
 
-[Introduction to my research and professional interests]
+My research combines experimental and computational approaches to get to the root of biological questions.
 
-[CV] · [GitHub](https://github.com/meltem-su) · [LinkedIn](https://www.linkedin.com/in/meltemsu/)
+[CV]({{ '/assets/documents/meltem-su-cv.pdf' | relative_url }}) · [GitHub](https://github.com/meltem-su) · [LinkedIn](https://www.linkedin.com/in/meltemsu/)
 
 <div class="work-page">
 
 <section class="section" markdown="1">
 
-<p class="eyebrow">01 / RESEARCH EXPERIENCE</p>
+<p class="eyebrow">01 / EDUCATION</p>
 
-### [Research position]
+### University of California, Berkeley
 
-*[Institution · Laboratory · Date range]*
+B.A. Molecular & Cell Biology
 
-[Research question, scientific contributions and findings.]
+Cell Biology, Development, and Physiology
 
-[Relevant methods and techniques.]
+*August 2020 – May 2024*
+
+</section>
+
+<section class="section" markdown="1">
+
+<p class="eyebrow">02 / RESEARCH EXPERIENCE</p>
+
+### Transcriptional regulation of cell identity
+
+*Schjerven Lab · UCSF · May 2026 – Present*
+
+<p class="work-methods">Flow cytometry · Immunology · Cell biology · Transcriptional regulation</p>
+
+Investigating how the transcription factor Ikaros regulates cellular development and identity in thymic epithelial cells and leukemia.
 
 ---
 
-### [Research position]
+### Metabolite–cell interactions in kidney disease
 
-*[Institution · Laboratory · Date range]*
+*Guthrie Lab · Innovative Genomics Institute, UC Berkeley · August 2024 – March 2026*
 
-[Research question, scientific contributions and findings.]
+<p class="work-methods">Multiomics · Single-cell transcriptomics · Metabolomics · Machine learning · Organoids</p>
 
-[Relevant methods and techniques.]
-
-</section>
-
-<section class="section" markdown="1">
-
-<p class="eyebrow">02 / COMPUTATIONAL PROJECTS</p>
-
-### [Project title]
-
-[Research question, computational approach and outcomes.]
-
-[Languages · Methods · Topics]
-
-[GitHub repository] · [Project write-up]
+Integrated multiomics and machine learning to identify biomarkers of kidney disease progression and experimentally validated candidate metabolites in kidney organoids.
 
 ---
 
-### [Project title]
+### Antibody engineering for therapeutic development
 
-[Research question, computational approach and outcomes.]
+*Valitor · Bakar Bio Labs · May 2022 – May 2024*
 
-[Languages · Methods · Topics]
+<p class="work-methods">Protein engineering · Antibody design · Molecular cloning</p>
 
-[GitHub repository] · [Project write-up]
-
-</section>
-
-<section class="section" markdown="1">
-
-<p class="eyebrow">03 / PUBLICATIONS & PRESENTATIONS</p>
-
-[Publication or presentation]
+Developed anti-VEGF antibody constructs and managed a molecular cloning pipeline to support the development of multivalent therapeutics for age-related macular degeneration.
 
 </section>
 
 <section class="section" markdown="1">
 
-<p class="eyebrow">04 / EDUCATION</p>
+<p class="eyebrow">03 / COMPUTATIONAL PROJECTS</p>
 
-### [University]
+<h3>Protein stability prediction <span class="project-status">(project in progress)</span></h3>
 
-[Degree · Field of study]
+*December 2026 – Present*
 
-[Graduation date]
+Predicting the effects of amino acid mutations on protein folding stability using statistical learning, machine learning, and protein language models.
+
+[explore project & related entries ↗]({{ '/garden/protein-stability/' | relative_url }})
+
+<a class="arrow-link" href="https://github.com/meltem-su/protein-stability-ml">github ↗</a> <span class="project-status">(currently private)</span>
+
+</section>
+
+<section class="section" markdown="1">
+
+<p class="eyebrow">04 / PUBLICATIONS &amp; PRESENTATIONS</p>
+
+### Exploring the role of Ikaros (*Ikzf1*) in medullary thymic epithelial cell development (mTECs)
+
+Su, M., Schjerven, H., et al.
+
+UCSF and UC Berkeley Joint ImmunoX Retreat, 2026.
+
+Poster presentation
+
+---
+
+### Defining proximal tubule-metabolite interactions in Acute Kidney Injury (AKI) via an integrated metabolomics and graph neural network pipeline
+
+Su, M., Guthrie, L.
+
+American Society of Nephrology — AKI: From Bench to Bedside Conference, 2025.
+
+Abstract and oral presentation
 
 </section>
 

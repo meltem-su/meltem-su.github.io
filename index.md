@@ -8,82 +8,93 @@ permalink: /
 
     <div class="hero-text">
 
-        <p class="eyebrow">[LOCATION]</p>
+        <p class="eyebrow">SAN FRANCISCO, CALIFORNIA</p>
 
         <h1>meltem su.</h1>
 
-        <p class="hero-tagline">[Personal tagline]</p>
+        <p class="hero-tagline">
+            Understanding biology through experimentation and computation.
+        </p>
 
-        <p>[Short personal introduction]</p>
+        <p>
+            Welcome to my digital garden! It's my little corner of the internet
+            where I plant ideas, nurture my curiosities, and grow my knowledge
+            through personal projects.
+        </p>
+
+        <p>
+            Always looking to grow my roots and connect with curious minds.
+        </p>
 
     </div>
 
     <div class="hero-art">
-        <div class="illustration-placeholder">
-            [Scientific illustration or portrait]
-        </div>
+        <img class="profile-photo"
+             src="{{ '/assets/images/profile.webp' | relative_url }}"
+             alt="Meltem Su in a garden">
     </div>
 
 </section>
 
-<section class="section">
+<section class="section exploring-section">
 
     <p class="eyebrow">01 / CURRENTLY EXPLORING</p>
 
     <div class="exploring-list">
-        <p>↳ [Interest 1]</p>
-        <p>↳ [Interest 2]</p>
-        <p>↳ [Interest 3]</p>
+
+        <p>
+            ↳ <a href="{{ '/garden/protein-stability/' | relative_url }}">Protein stability prediction</a>
+            <span class="project-status">(project in progress)</span>
+        </p>
+
+        <p>↳ Machine learning</p>
+
+        <p>↳ Biological mechanisms</p>
+
     </div>
 
+</section>
 
-<section class="section">
+<section class="section recent-section">
 
     <p class="eyebrow">02 / RECENTLY WATERED</p>
 
-    {% assign recent_entries = site.garden
-        | sort: "last_tended"
-        | reverse %}
+    {% assign recent_entries = site.garden | sort: "last_tended" | reverse %}
 
     {% for entry in recent_entries limit:3 %}
 
-        <div class="entry-row">
+    <div class="entry-row">
 
-            <div class="entry-info">
+        <div class="entry-info">
 
-                {% include growth-icon.html stage=entry.growth %}
+            {% include growth-icon.html stage=entry.growth %}
 
-                <div>
+            <div>
+                <a class="recent-entry-title"
+                   href="{{ entry.url | relative_url }}">
+                    {{ entry.title | escape }}
+                </a>
 
-                    <a class="recent-entry-title"
-                       href="{{ entry.url | relative_url }}">
-                        {{ entry.title | escape }}
-                    </a>
-
-                    <span class="growth-label">
-                        {{ entry.growth }} · {{ entry.category }}
-                    </span>
-
-                </div>
-
+                <span class="growth-label">
+                    {{ entry.growth }} · {{ entry.category }}
+                </span>
             </div>
-
-            <time class="entry-date">
-                {{ entry.last_tended | date: "%b %d, %Y" }}
-            </time>
 
         </div>
 
+        <time class="entry-date">
+            {{ entry.last_tended | date: "%b %d, %Y" }}
+        </time>
+
+    </div>
+
     {% else %}
 
-        <p class="empty-state">
-            No garden entries yet.
-        </p>
+    <p class="empty-state">Nothing planted yet.</p>
 
     {% endfor %}
 
-    <a class="section-link"
-       href="{{ '/garden/' | relative_url }}">
+    <a class="section-link" href="{{ '/garden/' | relative_url }}">
         explore the garden ↗
     </a>
 

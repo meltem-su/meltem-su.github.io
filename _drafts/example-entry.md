@@ -1,12 +1,12 @@
 ---
 layout: garden-entry
-title: "[Article title]"
-description: "[Optional short description]"
-category: papers
-growth: seedling
+title: "Entry title"
+description: "A short description of the entry."
+category: learning
+growth: seed
 planted: YYYY-MM-DD
 last_tended: YYYY-MM-DD
-tags: []
+math: false
 ---
 
-[Start writing here.]
+Write your entry here.

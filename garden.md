@@ -7,24 +7,27 @@ permalink: /garden/
 <h1>the garden.</h1>
 
 <p class="garden-introduction">
-    [Garden introduction]
+    My growing collection of ideas, personal projects, and learning notes.
 </p>
 
 <div class="growth-legend">
 
     <div class="legend-item">
-        {% include growth-icon.html stage="seedling" %}
-        <span>seedling</span>
+        {% include growth-icon.html stage="seed" %}
+        <span class="legend-title">seed</span>
+        <span class="legend-description">An emerging idea</span>
     </div>
 
     <div class="legend-item">
         {% include growth-icon.html stage="budding" %}
-        <span>budding</span>
+        <span class="legend-title">budding</span>
+        <span class="legend-description">A developing exploration</span>
     </div>
 
     <div class="legend-item">
         {% include growth-icon.html stage="tree" %}
-        <span>tree</span>
+        <span class="legend-title">tree</span>
+        <span class="legend-description">A developed understanding</span>
     </div>
 
 </div>
@@ -37,25 +40,29 @@ permalink: /garden/
          role="group"
          aria-label="Filter garden entries">
 
-        <button class="garden-filter active"
+        <button type="button"
+                class="garden-filter active"
                 data-filter="all"
                 aria-pressed="true">
             all
         </button>
 
-        <button class="garden-filter"
-                data-filter="papers"
-                aria-pressed="false">
-            papers
-        </button>
-
-        <button class="garden-filter"
+        <button type="button"
+                class="garden-filter"
                 data-filter="projects"
                 aria-pressed="false">
             projects
         </button>
 
-        <button class="garden-filter"
+        <button type="button"
+                class="garden-filter"
+                data-filter="papers"
+                aria-pressed="false">
+            papers
+        </button>
+
+        <button type="button"
+                class="garden-filter"
                 data-filter="learning"
                 aria-pressed="false">
             learning
@@ -76,9 +83,7 @@ permalink: /garden/
     <p id="garden-empty"
        class="empty-state"
        {% if entries.size > 0 %}hidden{% endif %}>
-
-        No entries here yet.
-
+        Nothing planted here yet.
     </p>
 
 </section>
