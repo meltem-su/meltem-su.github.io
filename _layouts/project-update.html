@@ -1,0 +1,60 @@
+---
+layout: default
+---
+
+{% assign project = site.garden | where: "slug", page.project | first %}
+
+<article class="garden-article project-update-article">
+
+    <a class="article-back"
+       href="{{ project.url | relative_url }}">
+        ← back to {{ project.title | downcase }}
+    </a>
+
+    <header class="article-header">
+
+        <h1>{{ page.title | escape }}</h1>
+
+        <div class="article-metadata">
+
+            <span>
+                Planted: {{ page.planted | date: "%B %-d, %Y" }}
+            </span>
+
+        </div>
+
+    </header>
+
+    <div class="article-content">
+
+        {{ content }}
+
+    </div>
+
+    <footer class="article-footer">
+
+        <a class="article-back"
+           href="{{ project.url | relative_url }}">
+            ← back to {{ project.title | downcase }}
+        </a>
+
+    </footer>
+
+</article>
+
+{% if page.math %}
+
+<script>
+    window.MathJax = {
+        tex: {
+            inlineMath: [['\\(', '\\)']],
+            displayMath: [['\\[', '\\]'], ['$$', '$$']]
+        }
+    };
+</script>
+
+<script defer
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+
+{% endif %}

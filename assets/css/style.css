@@ -1130,3 +1130,42 @@ img {
         transform: none;
     }
 }
+
+/* ==========================================
+   PROJECT UPDATES
+   ========================================== */
+
+.project-updates {
+    margin: 4px 0 18px;
+}
+
+.project-update-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.project-update-row a {
+    color: var(--accent);
+    text-decoration: none;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.project-update-row a:hover {
+    text-decoration: underline;
+}
+
+.project-update-row .entry-date {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .project-update-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+}

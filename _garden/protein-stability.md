@@ -17,3 +17,22 @@ Predicting the effects of amino acid mutations on protein folding stability usin
     <a class="arrow-link" href="https://github.com/meltem-su/protein-stability-ml">github ↗</a>
     <span class="project-status">(currently private)</span>
 </p>
+
+<hr class="project-updates-divider">
+
+<h2 class="project-updates-heading">Updates</h2>
+
+{% assign updates = site.project_updates | where: "project", "protein-stability" | sort: "planted" | reverse %}
+
+<div class="project-updates">
+    {% for update in updates %}
+    <div class="project-update-row">
+        <a href="{{ update.url | relative_url }}">
+            {{ update.title | escape }}
+        </a>
+        <time class="entry-date">
+            {{ update.planted | date: "%b %d, %Y" }}
+        </time>
+    </div>
+    {% endfor %}
+</div>
