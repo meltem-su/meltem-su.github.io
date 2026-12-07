@@ -88,4 +88,4 @@ permalink: /garden/
 
 </section>
 
-<script src="{{ '/assets/js/garden.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/garden.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

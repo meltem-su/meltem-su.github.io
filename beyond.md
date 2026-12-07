@@ -71,4 +71,4 @@ permalink: /beyond/
 
 <div class="collection-panel" id="pressed-moments" hidden>{% if moments_content != "" %}{{ moments_content | markdownify }}{% endif %}</div>
 
-<script src="{{ '/assets/js/beyond.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/beyond.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,5 +1,5 @@
 title: meltem su.
-description: "Personal website — under construction."
+description: "My digital garden exploring biology through experimentation and computation."
 
 url: "https://meltem-su.github.io"
 baseurl: ""
@@ -22,3 +22,8 @@ collections:
   garden:
     output: true
     permalink: /garden/:name/
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
