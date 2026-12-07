@@ -6,7 +6,9 @@ permalink: /work/
 
 # work.
 
-My research combines experimental and computational approaches to get to the root of biological questions.
+<p class="garden-introduction">
+    My research combines experimental and computational approaches to get to the root of biological questions.
+</p>
 
 [CV]({{ '/assets/documents/meltem-su-cv.pdf' | relative_url }}) · [GitHub](https://github.com/meltem-su) · [LinkedIn](https://www.linkedin.com/in/meltemsu/)
 
