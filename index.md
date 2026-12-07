@@ -30,8 +30,10 @@ permalink: /
 
     <div class="hero-art">
         <img class="profile-photo"
-             src="{{ '/assets/images/profile.webp' | relative_url }}"
-             alt="Meltem Su in a garden">
+     src="{{ '/assets/images/profile.webp' | relative_url }}?v={{ site.time | date: '%s' }}"
+     alt="Meltem Su in a garden"
+     loading="eager"
+     fetchpriority="high">
     </div>
 
 </section>
