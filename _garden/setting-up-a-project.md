@@ -1,4 +1,3 @@
-
 ---
 layout: garden-entry
 title: "Setting up a Project"
