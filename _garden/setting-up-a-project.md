@@ -4,7 +4,7 @@ layout: garden-entry
 title: "Setting up a Project"
 description: "Lessons from setting up a computational project, through the eyes of an experimental biologist."
 category: learning
-growth: seedling
+growth: seed
 planted: 2026-12-07
 last_tended: 2026-12-07
 tags: [Git, GitHub, Python, Reproducibility]
