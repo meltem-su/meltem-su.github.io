@@ -1,6 +1,6 @@
 ---
 layout: garden-entry
-title: "Setting up a Project"
+title: "Setting up a project"
 description: "Lessons from setting up a computational project, through the eyes of an experimental biologist."
 category: learning
 growth: seed
