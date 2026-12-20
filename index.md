@@ -1,6 +1,7 @@
 ---
 layout: default
-title: home
+title: Meltem Su
+description: "My digital garden exploring biology through experimentation and computation."
 permalink: /
 ---
 

@@ -1,14 +1,25 @@
-title: meltem su.
+title: Meltem Su
 description: "My digital garden exploring biology through experimentation and computation."
 
 url: "https://meltemsu.com"
 baseurl: ""
+lang: en
 
 author:
   name: Meltem Su
   email: meltem@meltemsu.com
   github: meltem-su
   linkedin: meltemsu
+
+social:
+  name: Meltem Su
+  links:
+    - https://www.linkedin.com/in/meltemsu
+    - https://github.com/meltem-su
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 markdown: kramdown
 
