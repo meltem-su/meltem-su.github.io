@@ -1317,3 +1317,24 @@ img {
         font-size: 18px;
     }
 }
+
+/* Work page typography refinement */
+
+.work-profile .work-section .eyebrow {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+}
+
+.work-profile .work-date {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text);
+    color: color-mix(in srgb, var(--text) 85%, var(--background));
+}
+
+@media (min-width: 601px) {
+    .work-profile .work-row {
+        grid-template-columns: minmax(165px, 20%) minmax(0, 1fr);
+    }
+}
