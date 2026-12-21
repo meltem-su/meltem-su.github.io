@@ -1169,3 +1169,151 @@ img {
         gap: 4px;
     }
 }
+/* Work profile: compact, season-aware research timeline. */
+
+.work-profile {
+    padding-bottom: 22px;
+}
+
+.work-profile h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(38px, 5.5vw, 52px);
+    font-weight: 400;
+    letter-spacing: -1.4px;
+    line-height: 1.1;
+    margin: 14px 0 17px;
+}
+
+.work-profile .work-intro {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.65;
+    max-width: 720px;
+    margin: 0 0 20px;
+}
+
+.work-profile .work-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 18px;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.work-profile .work-resume {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    padding: 8px 13px;
+    text-decoration: none;
+}
+
+.work-profile .work-resume:hover {
+    background: color-mix(in srgb, var(--accent) 10%, var(--background));
+}
+
+.work-profile .work-section {
+    margin-top: 32px;
+}
+
+.work-profile .work-section .eyebrow {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 1.7px;
+    color: var(--accent);
+    margin: 0 0 13px;
+}
+
+.work-profile .work-row,
+.work-profile .work-project,
+.work-profile .work-presentation {
+    border-top: 1px solid var(--border);
+    padding: 15px 0;
+}
+
+.work-profile .work-row {
+    display: grid;
+    grid-template-columns: minmax(132px, 20%) minmax(0, 1fr);
+    gap: 18px;
+}
+
+.work-profile .work-date,
+.work-profile .work-meta {
+    color: var(--muted);
+    color: color-mix(in srgb, var(--text) 70%, var(--background));
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.work-profile .work-date {
+    padding-top: 3px;
+}
+
+.work-profile h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: clamp(20px, 2.5vw, 23px);
+    line-height: 1.3;
+    margin: 0 0 5px;
+}
+
+.work-profile .work-detail p,
+.work-profile .work-project p,
+.work-profile .work-presentation p {
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+.work-profile .work-detail .work-meta,
+.work-profile .work-project .work-meta {
+    margin-bottom: 8px;
+}
+
+.work-profile .work-project .work-project-link {
+    margin-top: 12px;
+    color: var(--accent);
+    font-size: 14px;
+}
+
+.work-profile .work-presentation {
+    padding: 12px 0;
+}
+
+.work-profile .work-presentation h3 {
+    font-size: 19px;
+}
+
+@media (max-width: 600px) {
+    .work-profile h1 {
+        font-size: 38px;
+    }
+
+    .work-profile .work-intro {
+        font-size: 16px;
+    }
+
+    .work-profile .work-section {
+        margin-top: 26px;
+    }
+
+    .work-profile .work-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        padding: 13px 0;
+    }
+
+    .work-profile .work-date {
+        padding-top: 0;
+    }
+
+    .work-profile h3 {
+        font-size: 20px;
+    }
+
+    .work-profile .work-presentation h3 {
+        font-size: 18px;
+    }
+}
