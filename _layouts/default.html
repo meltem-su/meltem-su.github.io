@@ -4,7 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    {% seo %}
+    {% if page.url == "/" %}
+        <title>{{ page.title | escape }}</title>
+        {% seo title=false %}
+    {% else %}
+        {% seo %}
+    {% endif %}
 
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
