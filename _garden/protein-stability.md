@@ -5,7 +5,7 @@ description: "Predicting the effects of amino acid mutations on protein folding 
 category: projects
 growth: seed
 planted: 2026-12-06
-last_tended: 2026-12-06
+last_tended: 2026-12-22
 math: true
 ---
 

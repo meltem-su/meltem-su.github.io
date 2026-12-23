@@ -1338,3 +1338,46 @@ img {
         grid-template-columns: minmax(165px, 20%) minmax(0, 1fr);
     }
 }
+
+
+/* Protein stability · Level 0 */
+.article-content .level-zero figure {text-align:center;margin:26px auto}
+.article-content .level-zero figure img {display:block;margin:auto;width:100%;height:auto}
+.article-content .level-zero .drawing img {max-width:225px}
+html[data-theme=night] .level-zero .drawing img {filter:invert(1)}
+.article-content .level-zero .numbers td:not(:first-child), .article-content .level-zero .numbers th:not(:first-child) {text-align:right;font-variant-numeric:tabular-nums}
+.level-zero .numbers {font-size:14px}
+.level-zero .numbers tr.best {background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.level-zero .diagram {display:block;cursor:zoom-in}
+.level-zero dialog {background:var(--background);color:var(--text);border:1px solid var(--border);width:min(1200px,98vw);padding:12px}
+.level-zero dialog button {position:sticky;left:0;color:inherit;background:none;border:none;font-size:16px;padding:8px;cursor:pointer}
+.level-zero dialog::backdrop {background:#101810aa}
+.level-zero .numbers caption {text-align:left;color:var(--muted);font-size:13px;margin-bottom:6px}
+@media(max-width:560px){.article-content .level-zero .numbers td, .article-content .level-zero .numbers th {padding:7px 4px;font-size:12px}
+.article-content .level-zero code {overflow-wrap:anywhere}
+}
+.article-content .level-zero p.subtitle {font-size:clamp(19px,3.2vw,21px);line-height:1.32;letter-spacing:-.35px;margin-top:17px}
+.level-zero .diagram svg, .level-zero dialog svg {width:100%;height:auto;display:block;color:var(--text)}
+.level-zero dialog svg {min-width:820px}
+.article-content .level-zero .diagram {text-decoration:none}
+.article-content .level-zero .encoding figcaption {max-width:625px;margin:12px auto 0;line-height:1.55}
+
+
+/* Herbarium book covers */
+.herbarium-books {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 205px));
+    gap: clamp(16px, 4vw, 40px);
+    margin: 30px 0;
+}
+.herbarium-books figure { margin: 0; text-align: center; }
+.herbarium-books img {
+    display: block;
+    margin: 0 auto;
+    height: min(48vw, 236px);
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+}
+.herbarium-books figcaption { margin-top: 12px; font-size: 14px; line-height: 1.4; }
+.herbarium-books span { color: var(--muted); font-size: 13px; }
