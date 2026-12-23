@@ -46,6 +46,10 @@ math: false
 <h2>Conclusion</h2>
 <p>The biggest improvement came from knowing which amino acid I started with and what I changed it into. The substitution-specific mean had the lowest MAE and highest R².</p>
 <hr><p><em>This project will continue and use more advanced methods. I’m gradually building up to get practice with these workflows and learn as much as I can. There are more biological observations in my notebooks if you’re interested.</em></p>
+<hr>
+<h2>References &amp; data attribution</h2>
+<p>Tsuboyama, K. et al. (2023). <a href="https://doi.org/10.1038/s41586-023-06328-6">Mega-scale experimental analysis of protein folding stability in biology and design</a>. <em>Nature</em>, 620, 434–444.</p>
+<p>I downloaded the <a href="https://zenodo.org/records/7992926">MegaScale dataset from Zenodo</a>, where it is available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. I reshaped the Figure 3 data and removed self-substitutions. The models and interpretations presented here are my own.</p>
 <dialog aria-label="Enlarged one-hot encoding diagram">
 <button type="button">× close</button>
 </dialog>
